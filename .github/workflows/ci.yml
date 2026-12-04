@@ -5,7 +5,12 @@ on:
   pull_request:
 permissions:
   contents: read
+# A new push to a pull request cancels that pull request's older run; runs on main always finish.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
+  # "check" is the required status check in the main branch ruleset: renaming this job means updating the ruleset.
   check:
     runs-on: ubuntu-latest
     steps:
@@ -18,5 +23,6 @@ jobs:
       - run: npm run typecheck
       - run: npm run lint
       - run: npm test
+      - run: npm run build
       - name: npm audit (shipped dependencies)
         run: npm audit --omit=dev --audit-level=high

@@ -1,0 +1,3 @@
+# Code owners are asked for a review automatically on every pull request they did not open.
+# Add other reviewers' GitHub usernames after the owner, separated by spaces, once they are collaborators.
+* @KacperDula

@@ -31,6 +31,16 @@ npm run typecheck
 The parser reads Claude Code's transcript files, whose format is undocumented and can change between versions. When it
 does, add an anonymized fixture or a synthetic test line that reproduces the new shape before changing the parser.
 
+## Pull requests
+
+`main` only changes through pull requests.
+
+1. Branch from `main` (`feat/…`, `fix/…`, `chore/…`), push, and open a pull request. The template has a short checklist.
+2. The **CI / check** job (typecheck, lint, tests, build, audit) must pass.
+3. Copilot reviews the pull request automatically. Its comments are advice: fix them or reply why not.
+4. A developer other than the author approves; a new push after the approval needs a new one.
+5. Squash and merge, then delete the branch.
+
 ## Releases
 
 Push a tag like `v0.1.0`. `.github/workflows/release.yml` runs the tests, builds `.dmg`, `.exe`, `.AppImage` and `.deb`
